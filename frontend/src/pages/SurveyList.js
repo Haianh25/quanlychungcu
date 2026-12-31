@@ -3,6 +3,7 @@ import { Card, Button, Form, Modal, Alert, Container, Row, Col, Badge, Spinner }
 import axios from 'axios';
 import './Community.css';
 import { CheckCircleFill, ClipboardCheck, ArrowRight } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../config';
 
 const SurveyList = () => {
     const [surveys, setSurveys] = useState([]);
@@ -19,7 +20,7 @@ const SurveyList = () => {
     const fetchSurveys = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get('http://localhost:5000/api/surveys', {
+            const res = await axios.get(`${API_BASE_URL}/api/surveys`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setSurveys(res.data);
@@ -52,7 +53,7 @@ const SurveyList = () => {
                 return;
             }
 
-            await axios.post(`http://localhost:5000/api/surveys/${selectedSurvey.id}/respond`,
+            await axios.post(`${API_BASE_URL}/api/surveys/${selectedSurvey.id}/respond`,
                 { answers },
                 { headers: { Authorization: `Bearer ${token}` } }
             );

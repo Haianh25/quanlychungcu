@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import axios from 'axios'; 
 import '../../pages/Homepage.css';
+import { API_BASE_URL } from '../../config';
 
 const ResidentFooter = () => {
     const navigate = useNavigate();
@@ -17,7 +18,7 @@ const ResidentFooter = () => {
         const fetchStatus = async () => {
             try {
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const res = await axios.get('http://localhost:5000/api/profile/status', config);
+                const res = await axios.get(`${API_BASE_URL}/api/profile/status`, config);
                 if (res.data.apartment_number !== apartmentNumber) {
                     setApartmentNumber(res.data.apartment_number);
                 }

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Table, Form, Badge, Button, InputGroup } from 'react-bootstrap';
 import axios from 'axios';
 import { Search, CheckCircle, XCircle, Hourglass } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../../config';
 
 const FeedbackManagement = () => {
     const [feedbacks, setFeedbacks] = useState([]);
@@ -15,7 +16,7 @@ const FeedbackManagement = () => {
     const fetchData = async () => {
         try {
             const token = localStorage.getItem('adminToken');
-            const res = await axios.get('http://localhost:5000/api/feedback/admin/all', {
+            const res = await axios.get(`${API_BASE_URL}/api/feedback/admin/all`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFeedbacks(res.data);
@@ -27,7 +28,7 @@ const FeedbackManagement = () => {
     const handleStatusUpdate = async (id, newStatus) => {
         try {
             const token = localStorage.getItem('adminToken');
-            await axios.patch(`http://localhost:5000/api/feedback/admin/${id}`, { status: newStatus }, {
+            await axios.patch(`${API_BASE_URL}/api/feedback/admin/${id}`, { status: newStatus }, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchData();

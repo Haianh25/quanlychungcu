@@ -3,8 +3,8 @@ import { Container, Tabs, Tab, Card, Form, Button, Spinner, Alert, Row, Col } fr
 import axios from 'axios';
 import { HouseDoorFill, Grid3x3GapFill, MoonStarsFill } from 'react-bootstrap-icons'; 
 import './ProfilePage.css'; 
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const ProfilePage = () => {
     const [key, setKey] = useState('details');

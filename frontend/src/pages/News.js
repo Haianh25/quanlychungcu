@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import Pagination from '../components/admin/Pagination'; 
 import './News.css';
 import { Container, Row, Col, Dropdown, Alert, Spinner } from 'react-bootstrap';
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const News = () => {
 

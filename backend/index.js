@@ -31,9 +31,27 @@ const swaggerJsdoc = require('swagger-jsdoc');
 const app = express();
 const server = http.createServer(app);
 
+if (!process.env.JWT_SECRET) {
+    console.error('FATAL: JWT_SECRET is not set in environment variables (.env).');
+    process.exit(1);
+}
+
 console.log('--- DATABASE CONNECTION ACTIVE ---');
 
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+    },
+    credentials: true,
+}));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
@@ -42,8 +60,9 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 // --- SOCKET.IO SETUP ---
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:3000",
-        methods: ["GET", "POST"]
+        origin: allowedOrigins,
+        methods: ["GET", "POST"],
+        credentials: true,
     }
 });
 
@@ -191,7 +210,7 @@ const swaggerOptions = {
             version: '1.0.0',
             description: 'API Documentation for Apartment Management System',
         },
-        servers: [{ url: 'http://localhost:5000/api', description: 'Local Server' }],
+        servers: [{ url: `${(process.env.BACKEND_URL || 'http://localhost:5000').replace(/\/+$/, '')}/api`, description: 'API Server' }],
         components: {
             securitySchemes: {
                 bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },

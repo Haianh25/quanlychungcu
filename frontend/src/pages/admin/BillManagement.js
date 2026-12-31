@@ -5,8 +5,8 @@ import * as XLSX from 'xlsx';
 import { FileEarmarkExcelFill, LightningChargeFill, EyeFill, CheckCircleFill } from 'react-bootstrap-icons'; 
 import Pagination from '../../components/admin/Pagination'; 
 import './BillManagement.css';
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const BillManagement = () => {
     const [bills, setBills] = useState([]);

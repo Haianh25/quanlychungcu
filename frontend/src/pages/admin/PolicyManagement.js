@@ -3,8 +3,8 @@ import { Card, Table, Button, Spinner, Alert, Modal, Form, InputGroup } from 're
 import axios from 'axios';
 import { GearFill, CarFrontFill, Scooter, PencilSquare, Bicycle } from 'react-bootstrap-icons'; 
 import './FeeManagement.css'; 
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const PolicyManagement = () => {
     const [policies, setPolicies] = useState([]);

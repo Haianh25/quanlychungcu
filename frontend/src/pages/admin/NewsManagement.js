@@ -5,8 +5,8 @@ import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { PlusCircleFill, PencilSquare, Trash, Image as ImageIcon, Funnel } from 'react-bootstrap-icons'; // Thêm icons
 import './NewsManagement.css'; 
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const NewsManagement = () => {
     const [newsList, setNewsList] = useState([]);

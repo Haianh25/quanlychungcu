@@ -2,7 +2,13 @@ const db = require('./db');
 const bcrypt = require('bcryptjs');
 
 const resetAdminPassword = async () => {
-    const newPassword = 'Mitle2502%';
+    const newPassword = process.argv[2] || process.env.ADMIN_NEW_PASSWORD;
+    if (!newPassword) {
+        console.error('Usage: node reset_admin_password.js <new_password>');
+        console.error('Or set the ADMIN_NEW_PASSWORD environment variable.');
+        process.exit(1);
+    }
+
     try {
         console.log('Generating salt...');
         const salt = await bcrypt.genSalt(10);
@@ -23,14 +29,9 @@ const resetAdminPassword = async () => {
         }
     } catch (err) {
         console.error('Error resetting password:', err);
-    } finally {
-        // We need to exit the process, but db.pool might keep it open.
-        // db.js exports { query, pool }.
-        // If we access the pool directly we can end it.
-        // But db.js might not export pool directly as a property of default export if it exports { query, pool }.
-        // Let's force exit.
-        process.exit(0);
+        process.exit(1);
     }
+    process.exit(0);
 };
 
 resetAdminPassword();

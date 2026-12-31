@@ -3,8 +3,8 @@ import { Tabs, Tab, Table, Button, Spinner, Alert, Modal, Image, Form, Row, Col,
 import axios from 'axios';
 import { PencilFill, PauseCircleFill, PlayCircleFill, Trash, ArrowUp, ArrowDown, Funnel, Search } from 'react-bootstrap-icons';
 import './VehicleManagement.css';
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const getVehicleTypeText = (type) => ({ car: 'Car', motorbike: 'Motorbike', bicycle: 'Bicycle' }[type] || type);
 

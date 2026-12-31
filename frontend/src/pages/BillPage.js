@@ -3,8 +3,8 @@ import { Container, Tabs, Tab, Card, Button, Spinner, Alert, Table, Badge, Row, 
 import axios from 'axios';
 import './BillPage.css'; 
 import PayPalPayment from '../components/PayPalbutton';
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const BillPage = () => {
     const [key, setKey] = useState('unpaid');

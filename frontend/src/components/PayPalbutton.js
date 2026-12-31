@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
 import axios from 'axios';
 import { Spinner, Alert } from 'react-bootstrap';
+import { API_BASE_URL } from '../config';
 
-const PAYPAL_CLIENT_ID = process.env.REACT_APP_PAYPAL_CLIENT_ID || "AcSdiwcAJY2EOxdA6Kp8bllkLAiLZBWhNk0VNOYTpiW05-ftt5k1ZaYrUFKeWnSfvryZgHpbzgYPBP51";
+const PAYPAL_CLIENT_ID = process.env.REACT_APP_PAYPAL_CLIENT_ID;
 
 const ButtonWrapper = ({ bill, onPaymentSuccess, onPaymentError, setProcessing }) => {
     const api = axios.create({
-        baseURL: 'http://localhost:5000/api', 
+        baseURL: `${API_BASE_URL}/api`, 
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
     });
 

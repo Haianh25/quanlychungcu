@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import './Register.css'; 
+import { API_BASE_URL } from '../config';
 
 const Register = () => {
 
@@ -23,7 +24,7 @@ const Register = () => {
         setMessage('');
         setError('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/register', formData);
+            const res = await axios.post(`${API_BASE_URL}/api/auth/register`, formData);
             setMessage(res.data.message);
         } catch (err) {
             setError(err.response?.data?.message || 'An error occurred during registration.');

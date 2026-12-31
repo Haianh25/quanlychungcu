@@ -7,6 +7,7 @@ import { Bell, PersonCircle, HouseDoor, Receipt, Grid, Newspaper, BoxArrowRight,
 import axios from 'axios';
 import { Dropdown, ListGroup, Nav, NavDropdown } from 'react-bootstrap';
 import { io } from 'socket.io-client';
+import { API_BASE_URL } from '../../config';
 
 function timeAgo(date) {
     const seconds = Math.floor((new Date() - new Date(date)) / 1000);
@@ -45,7 +46,7 @@ const ResidentHeader = () => {
         if (!token) return;
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get('http://localhost:5000/api/profile/status', config);
+            const res = await axios.get(`${API_BASE_URL}/api/profile/status`, config);
 
             const newApartmentNumber = res.data.apartment_number;
 
@@ -75,7 +76,7 @@ const ResidentHeader = () => {
         if (!token) return;
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get('http://localhost:5000/api/notifications', config);
+            const res = await axios.get(`${API_BASE_URL}/api/notifications`, config);
             setNotifications(res.data);
         } catch (err) {
             console.error("Failed to fetch notifications:", err);
@@ -131,7 +132,7 @@ const ResidentHeader = () => {
 
                     // --- SOCKET.IO CONNECTION ---
                     if (!socket) {
-                        const newSocket = io("http://localhost:5000", {
+                        const newSocket = io(API_BASE_URL, {
                             auth: { token: token }
                         });
 
@@ -195,7 +196,7 @@ const ResidentHeader = () => {
         if (!token) return;
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/notifications/mark-read', {}, config);
+            await axios.post(`${API_BASE_URL}/api/notifications/mark-read`, {}, config);
             setNotifications(notifications.map(n => ({ ...n, is_read: true })));
         } catch (err) {
             console.error("Failed to mark notifications as read:", err);
@@ -210,7 +211,7 @@ const ResidentHeader = () => {
         );
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/notifications/mark-read', { notificationId }, config);
+            await axios.post(`${API_BASE_URL}/api/notifications/mark-read`, { notificationId }, config);
         } catch (err) {
             console.error("Failed to mark one notification as read:", err);
         }

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Container, Row, Col, Card, Form, Button, Badge, Alert, Spinner } from 'react-bootstrap';
 import { Tools, PlusCircle, Image as ImageIcon } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../config';
 
 const MaintenancePage = () => {
     const [requests, setRequests] = useState([]);
@@ -23,7 +24,7 @@ const MaintenancePage = () => {
     const fetchRequests = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get('http://localhost:5000/api/maintenance', {
+            const res = await axios.get(`${API_BASE_URL}/api/maintenance`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setRequests(res.data);
@@ -56,7 +57,7 @@ const MaintenancePage = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/api/maintenance', formData, {
+            await axios.post(`${API_BASE_URL}/api/maintenance`, formData, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                     'Content-Type': 'multipart/form-data'
@@ -161,7 +162,7 @@ const MaintenancePage = () => {
                                     {req.image_url && (
                                         <div style={{ minWidth: '150px', maxWidth: '150px', height: '100px', flexShrink: 0 }}>
                                             <img
-                                                src={`http://localhost:5000${req.image_url}`}
+                                                src={`${API_BASE_URL}${req.image_url}`}
                                                 alt="Issue"
                                                 className="img-fluid rounded"
                                                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}

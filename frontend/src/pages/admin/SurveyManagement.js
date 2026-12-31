@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Table, Badge, Modal, Form, Row, Col } from 'react-bootstrap';
 import axios from 'axios';
 import { Plus, Trash, ToggleOn, ToggleOff, BarChartFill } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../../config';
 
 const SurveyManagement = () => {
     const [surveys, setSurveys] = useState([]);
@@ -22,7 +23,7 @@ const SurveyManagement = () => {
     const fetchSurveys = async () => {
         try {
             const token = localStorage.getItem('adminToken');
-            const res = await axios.get('http://localhost:5000/api/surveys/admin/all', {
+            const res = await axios.get(`${API_BASE_URL}/api/surveys/admin/all`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setSurveys(res.data);
@@ -52,7 +53,7 @@ const SurveyManagement = () => {
     const handleCreateSurvey = async () => {
         try {
             const token = localStorage.getItem('adminToken');
-            await axios.post('http://localhost:5000/api/surveys', newSurvey, {
+            await axios.post(`${API_BASE_URL}/api/surveys`, newSurvey, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchSurveys();
@@ -66,7 +67,7 @@ const SurveyManagement = () => {
     const handleToggleActive = async (id) => {
         try {
             const token = localStorage.getItem('adminToken');
-            await axios.patch(`http://localhost:5000/api/surveys/${id}/toggle`, {}, {
+            await axios.patch(`${API_BASE_URL}/api/surveys/${id}/toggle`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchSurveys();
@@ -79,7 +80,7 @@ const SurveyManagement = () => {
         if (!window.confirm('Are you sure you want to delete this survey?')) return;
         try {
             const token = localStorage.getItem('adminToken');
-            await axios.delete(`http://localhost:5000/api/surveys/${id}`, {
+            await axios.delete(`${API_BASE_URL}/api/surveys/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchSurveys();
@@ -92,7 +93,7 @@ const SurveyManagement = () => {
         setSelectedSurvey(survey);
         try {
             const token = localStorage.getItem('adminToken');
-            const res = await axios.get(`http://localhost:5000/api/surveys/${survey.id}/results`, {
+            const res = await axios.get(`${API_BASE_URL}/api/surveys/${survey.id}/results`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setResults(res.data);

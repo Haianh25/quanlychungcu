@@ -20,6 +20,11 @@ node_modules/
 # --- TESTING (Kết quả test coverage) ---
 /backend/coverage/
 coverage/
+backend/jest_out.txt
+backend/test_output.txt
+backend/debug-results.json
+backend/test-results.json
+backend/test_results*.json
 
 # --- UPLOADS (File người dùng tải lên - không up lên) ---
 # Chỉ giữ lại thư mục uploads, không giữ file ảnh bên trong

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Button, Form } from 'react-bootstrap';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const EditUserModal = ({ show, handleClose, user, onUserUpdate }) => {
     const [formData, setFormData] = useState({
@@ -35,7 +36,7 @@ const EditUserModal = ({ show, handleClose, user, onUserUpdate }) => {
                 payload.newPassword = formData.newPassword;
             }
 
-            const res = await axios.put(`http://localhost:5000/api/admin/users/${user.id}`, payload, config);
+            const res = await axios.put(`${API_BASE_URL}/api/admin/users/${user.id}`, payload, config);
             
             onUserUpdate(res.data.user);
             handleClose();

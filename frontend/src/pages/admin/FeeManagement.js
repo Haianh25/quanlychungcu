@@ -3,8 +3,8 @@ import { Table, Button, Spinner, Alert, Modal, Form, InputGroup, Card, Badge } f
 import axios from 'axios';
 import { PencilSquare, PlusCircleFill, Trash, ExclamationTriangleFill, TagFill, ShieldLockFill, Stars, Magic } from 'react-bootstrap-icons';
 import './FeeManagement.css';
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const SYSTEM_FEE_CODES = [
     'MANAGEMENT_FEE', 'ADMIN_FEE', 'CAR_FEE', 'MOTORBIKE_FEE', 'BICYCLE_FEE',

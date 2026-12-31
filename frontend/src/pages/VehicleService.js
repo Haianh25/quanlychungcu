@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { CarFrontFill, Bicycle, Scooter, InfoCircle, PersonBadge, CardChecklist, FileEarmarkImage } from 'react-bootstrap-icons'; 
 import './ServicePage.css'; 
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const initialRegFormData = {
     fullName: '', dob: '', phone: '', relationship: '', licensePlate: '', brand: '', color: ''

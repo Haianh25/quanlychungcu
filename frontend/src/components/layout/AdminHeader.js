@@ -3,6 +3,7 @@ import { useNavigate, Link, useLocation } from 'react-router-dom';
 import axios from 'axios'; 
 import { Dropdown, ListGroup, Badge } from 'react-bootstrap'; 
 import { BellFill, PersonCircle } from 'react-bootstrap-icons'; 
+import { API_BASE_URL } from '../../config';
 
 function timeAgo(date) {
     const seconds = Math.floor((new Date() - new Date(date)) / 1000);
@@ -32,7 +33,7 @@ const AdminHeader = () => {
         if (!token) return;
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get('http://localhost:5000/api/notifications', config);
+            const res = await axios.get(`${API_BASE_URL}/api/notifications`, config);
             setNotifications(res.data);
         } catch (err) {
             console.error("Failed to fetch notifications:", err);
@@ -60,7 +61,7 @@ const AdminHeader = () => {
         const token = getAuthToken();
         try {
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            await axios.post('http://localhost:5000/api/notifications/mark-read', {}, config);
+            await axios.post(`${API_BASE_URL}/api/notifications/mark-read`, {}, config);
             setNotifications(notifications.map(n => ({ ...n, is_read: true })));
         } catch (err) { console.error("Failed to mark notifications as read:", err); }
     };

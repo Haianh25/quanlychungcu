@@ -9,8 +9,10 @@ const transporter = nodemailer.createTransport({
     },
 });
 
+const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/+$/, '');
+
 const sendVerificationEmail = async (email, token) => {
-    const verificationLink = `http://localhost:3000/verify-email/${token}`;
+    const verificationLink = `${FRONTEND_URL}/verify-email/${token}`;
 
     const mailOptions = {
         from: '"Apartment Management" <no-reply@quanlychungcu.com>',
@@ -34,7 +36,7 @@ const sendVerificationEmail = async (email, token) => {
 };
 
 const sendPasswordResetEmail = async (email, token) => {
-    const resetLink = `http://localhost:3000/reset-password/${token}`;
+    const resetLink = `${FRONTEND_URL}/reset-password/${token}`;
 
     const mailOptions = {
         from: '"Apartment Management" <no-reply@quanlychungcu.com>',
@@ -61,7 +63,7 @@ const sendNewBillEmail = async (email, fullName, billDetails) => {
     const { billId, monthYear, totalAmount, dueDate } = billDetails;
     
     const formattedAmount = totalAmount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
-    const paymentLink = `http://localhost:3000/bill`;
+    const paymentLink = `${FRONTEND_URL}/bill`;
 
     const mailOptions = {
         from: '"Apartment Management" <no-reply@quanlychungcu.com>',

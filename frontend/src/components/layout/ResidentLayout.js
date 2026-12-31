@@ -4,6 +4,7 @@ import ResidentHeader from './ResidentHeader';
 import ResidentFooter from './ResidentFooter';
 import { io } from 'socket.io-client';
 import { jwtDecode } from 'jwt-decode';
+import { API_BASE_URL } from '../../config';
 
 const ResidentLayout = () => {
     // --- CHAT STATE ---
@@ -41,7 +42,7 @@ const ResidentLayout = () => {
                 const decoded = jwtDecode(token);
                 setCurrentUser(decoded);
 
-                const newSocket = io("http://localhost:5000", {
+                const newSocket = io(API_BASE_URL, {
                     auth: { token: token }
                 });
 

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Container, Table, Badge, Button, Form, Modal, Spinner, Dropdown } from 'react-bootstrap';
 import { Tools, Filter, ThreeDotsVertical } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../../config';
 
 const MaintenanceManagement = () => {
     const [requests, setRequests] = useState([]);
@@ -25,7 +26,7 @@ const MaintenanceManagement = () => {
             // Let's safe check both.
             const authToken = localStorage.getItem('adminToken') || localStorage.getItem('token');
 
-            const res = await axios.get('http://localhost:5000/api/admin/maintenance', {
+            const res = await axios.get(`${API_BASE_URL}/api/admin/maintenance`, {
                 headers: { Authorization: `Bearer ${authToken}` }
             });
             setRequests(res.data);
@@ -40,7 +41,7 @@ const MaintenanceManagement = () => {
         setUpdateLoading(true);
         try {
             const authToken = localStorage.getItem('adminToken') || localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/admin/maintenance/${id}/status`,
+            await axios.put(`${API_BASE_URL}/api/admin/maintenance/${id}/status`,
                 { status: newStatus },
                 { headers: { Authorization: `Bearer ${authToken}` } }
             );
@@ -186,7 +187,7 @@ const MaintenanceManagement = () => {
                                 <div className="col-12">
                                     <h6>Attached Image</h6>
                                     <img
-                                        src={`http://localhost:5000${selectedRequest.image_url}`}
+                                        src={`${API_BASE_URL}${selectedRequest.image_url}`}
                                         alt="Evidence"
                                         className="img-fluid rounded border"
                                         style={{ maxHeight: '400px' }}

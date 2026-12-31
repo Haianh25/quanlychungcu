@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal, Button, Row, Col, Badge, Spinner, Alert } from 'react-bootstrap';
 import { CarFrontFill, Scooter, Bicycle, Grid3x3GapFill, MoonStarsFill, PersonBadgeFill, PersonDashFill, ExclamationTriangleFill } from 'react-bootstrap-icons';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const RoomDetailsModal = ({ show, handleClose, roomData, blockName, onUnassignSuccess }) => {
     const [unassignLoading, setUnassignLoading] = useState(false);
@@ -33,7 +34,7 @@ const RoomDetailsModal = ({ show, handleClose, roomData, blockName, onUnassignSu
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
             
-            await axios.post('http://localhost:5000/api/admin/unassign-room', {
+            await axios.post(`${API_BASE_URL}/api/admin/unassign-room`, {
                 residentId: roomData.resident_id
             }, config);
 

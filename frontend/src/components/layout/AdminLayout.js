@@ -4,6 +4,7 @@ import AdminSidebar from './AdminSidebar';
 import AdminHeader from './AdminHeader';
 import { io } from 'socket.io-client';
 import { jwtDecode } from 'jwt-decode';
+import { API_BASE_URL } from '../../config';
 
 const AdminLayout = () => {
     // --- ADMIN CHAT STATE ---
@@ -41,7 +42,7 @@ const AdminLayout = () => {
                 setCurrentUser(decoded);
 
                 // Chỉ kết nối 1 lần duy nhất khi mount component
-                const newSocket = io("http://localhost:5000", {
+                const newSocket = io(API_BASE_URL, {
                     auth: { token: token }
                 });
 

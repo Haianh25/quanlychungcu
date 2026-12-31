@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import './ResetPassword.css'; 
+import { API_BASE_URL } from '../config';
 
 const ResetPassword = () => {
 
@@ -21,7 +22,7 @@ const ResetPassword = () => {
         setError('');
         setMessage('');
         try {
-            const res = await axios.post(`http://localhost:5000/api/auth/reset-password/${token}`, { newPassword });
+            const res = await axios.post(`${API_BASE_URL}/api/auth/reset-password/${token}`, { newPassword });
             setMessage(res.data.message);
             setTimeout(() => navigate('/login'), 3000); 
         } catch (err) {

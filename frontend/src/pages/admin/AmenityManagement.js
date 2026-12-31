@@ -3,8 +3,8 @@ import { Tabs, Tab, Card, Table, Button, Modal, Form, Row, Col, Alert, Spinner, 
 import axios from 'axios';
 import { PencilSquare, Trash, PlusCircleFill, XCircle, InfoCircle, HouseDoor, CalendarCheck, Wallet2, CheckCircle } from 'react-bootstrap-icons';
 import './AmenityManagement.css';
+import { API_BASE_URL } from '../../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const AmenityManagement = () => {
     const [key, setKey] = useState('rooms');

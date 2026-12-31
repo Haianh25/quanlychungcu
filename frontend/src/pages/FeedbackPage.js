@@ -3,6 +3,7 @@ import { Container, Row, Col, Card, Form, Button, Badge, Alert, Spinner } from '
 import axios from 'axios';
 import './Community.css';
 import { Send, ChatQuoteFill, ClockHistory } from 'react-bootstrap-icons';
+import { API_BASE_URL } from '../config';
 
 const FeedbackPage = () => {
     const [feedbacks, setFeedbacks] = useState([]);
@@ -19,7 +20,7 @@ const FeedbackPage = () => {
     const fetchFeedbacks = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get('http://localhost:5000/api/feedback/my', {
+            const res = await axios.get(`${API_BASE_URL}/api/feedback/my`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFeedbacks(res.data);
@@ -38,7 +39,7 @@ const FeedbackPage = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.post('http://localhost:5000/api/feedback', newFeedback, {
+            const res = await axios.post(`${API_BASE_URL}/api/feedback`, newFeedback, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFeedbacks([res.data, ...feedbacks]);

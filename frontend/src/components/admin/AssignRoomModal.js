@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Modal, Button, Form, Row, Col } from 'react-bootstrap';
 import axios from 'axios';
+import { API_BASE_URL } from '../../config';
 
 const AssignRoomModal = ({ show, handleClose, resident, onAssignSuccess }) => {
     const [blocks, setBlocks] = useState([]);
@@ -14,7 +15,7 @@ const AssignRoomModal = ({ show, handleClose, resident, onAssignSuccess }) => {
                 const token = localStorage.getItem('adminToken');
                 const config = { headers: { 'Authorization': `Bearer ${token}` } };
                 try {
-                    const res = await axios.get('http://localhost:5000/api/admin/blocks', config);
+                    const res = await axios.get(`${API_BASE_URL}/api/admin/blocks`, config);
                     setBlocks(res.data);
                 } catch (err) {
                     console.error("Failed to fetch blocks");
@@ -34,7 +35,7 @@ const AssignRoomModal = ({ show, handleClose, resident, onAssignSuccess }) => {
                 const token = localStorage.getItem('adminToken');
                 const config = { headers: { 'Authorization': `Bearer ${token}` } };
                 try {
-                    const res = await axios.get(`http://localhost:5000/api/admin/blocks/${selectedBlockId}/available-rooms`, config);
+                    const res = await axios.get(`${API_BASE_URL}/api/admin/blocks/${selectedBlockId}/available-rooms`, config);
                     setAvailableRooms(res.data);
                     setSelectedFloor(''); 
                 } catch (err) {
@@ -54,7 +55,7 @@ const AssignRoomModal = ({ show, handleClose, resident, onAssignSuccess }) => {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { 'Authorization': `Bearer ${token}` } };
             const payload = { residentId: resident.id, roomId: roomId };
-            await axios.post('http://localhost:5000/api/admin/assign-room', payload, config);
+            await axios.post(`${API_BASE_URL}/api/admin/assign-room`, payload, config);
             
             onAssignSuccess(); 
             handleClose();

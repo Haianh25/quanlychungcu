@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import './ForgotPassword.css'; 
+import { API_BASE_URL } from '../config';
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState('');
@@ -13,7 +14,7 @@ const ForgotPassword = () => {
         setMessage('');
         setError('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/forgot-password', { email });
+            const res = await axios.post(`${API_BASE_URL}/api/auth/forgot-password`, { email });
             setMessage(res.data.message || 'If an account with that email exists, a password reset link has been sent.');
         } catch (err) {
             setError('An error occurred. Please try again.');

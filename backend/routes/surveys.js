@@ -20,35 +20,23 @@ router.post('/', protect, isAdmin, async (req, res) => {
         );
         const newSurvey = result.rows[0];
 
-        // NOTIFY ALL RESIDENTS
+        // NOTIFY ALL RESIDENTS (bulk insert)
         try {
-            // 1. Get all resident IDs
-            const residents = await db.query("SELECT id FROM users WHERE role = 'resident'");
+            const message = `New Survey: ${title}`;
+            const link = `/surveys`;
+            const notiRes = await db.query(
+                `INSERT INTO notifications (user_id, message, link_to, is_read, created_at)
+                 SELECT id, $1, $2, false, NOW()
+                 FROM users
+                 WHERE role = 'resident'
+                 RETURNING *`,
+                [message, link]
+            );
 
-            if (residents.rows.length > 0) {
-                // 2. Prepare bulk insert for notifications
-                const message = `New Survey: ${title}`;
-                const link = `/surveys`; // Direct to surveys list (or specific id if we handled frontend routing better)
-
-                // Construct values string manually for bulk insert: ($1, $2, $3, false, NOW()), ($4, $5, $6,...), ...
-                // Actually, simple loop is safer for parameter binding size limits unless user count is huge.
-                // For simplified approach: Loop and insert. For performance: use UNNEST or multi-row VALUES.
-                // Let's use individual inserts for now to ensure reliability with small user base.
-
-                for (const resident of residents.rows) {
-                    // Save to DB
-                    const notiRes = await db.query(
-                        `INSERT INTO notifications (user_id, message, link_to, is_read, created_at) 
-                         VALUES ($1, $2, $3, false, NOW()) 
-                         RETURNING *`,
-                        [resident.id, message, link]
-                    );
-
-                    // Send Real-time Socket
-                    const receiverSocketId = global.userSocketMap ? global.userSocketMap[resident.id] : null;
-                    if (receiverSocketId) {
-                        global.io.to(receiverSocketId).emit('newNotification', notiRes.rows[0]);
-                    }
+            for (const noti of notiRes.rows) {
+                const receiverSocketId = global.userSocketMap ? global.userSocketMap[noti.user_id] : null;
+                if (receiverSocketId && global.io) {
+                    global.io.to(receiverSocketId).emit('newNotification', noti);
                 }
             }
         } catch (notiErr) {

@@ -3,8 +3,8 @@ import axios from 'axios';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import './News.css'; 
 import { Container, Row, Col, Spinner, Alert, ListGroup } from 'react-bootstrap';
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const NewsDetail = () => {
     const { id } = useParams();

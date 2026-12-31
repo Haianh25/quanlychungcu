@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import './VerifyEmail.css'; 
+import { API_BASE_URL } from '../config';
 
 const VerifyEmail = () => {
     const [message, setMessage] = useState('Verifying your account...');
@@ -18,7 +19,7 @@ const VerifyEmail = () => {
                     return;
                 }
                 try {
-                    const res = await axios.get(`http://localhost:5000/api/auth/verify-email/${token}`);
+                    const res = await axios.get(`${API_BASE_URL}/api/auth/verify-email/${token}`);
                     setMessage(res.data.message || 'Account verified successfully!');
                     setError('');
                 } catch (err) {

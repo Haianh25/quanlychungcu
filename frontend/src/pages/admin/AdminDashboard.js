@@ -8,10 +8,10 @@ import {
     Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement
 } from 'chart.js';
 import { Bar, Doughnut } from 'react-chartjs-2';
+import { API_BASE_URL } from '../../config';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const AdminDashboard = () => {
     const [stats, setStats] = useState(null);

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './AdminLogin.css'; 
+import { API_BASE_URL } from '../config';
 
 const AdminLogin = () => {
     const [formData, setFormData] = useState({
@@ -19,7 +20,7 @@ const AdminLogin = () => {
         e.preventDefault();
         setError('');
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/admin/login', formData);
+            const res = await axios.post(`${API_BASE_URL}/api/auth/admin/login`, formData);
             localStorage.setItem('adminToken', res.data.token);
             navigate('/admin/dashboard'); 
         } catch (err) {

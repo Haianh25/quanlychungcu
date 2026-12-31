@@ -4,8 +4,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { ClockHistory, CalendarCheck, InfoCircle, XCircle, PeopleFill, GeoAltFill, CheckCircleFill } from 'react-bootstrap-icons';
 import './ServicePage.css'; 
+import { API_BASE_URL } from '../config';
 
-const API_BASE_URL = 'http://localhost:5000';
 
 const AmenityService = () => {
     const [rooms, setRooms] = useState([]);

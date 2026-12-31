@@ -6,6 +6,7 @@ import Pagination from '../../components/admin/Pagination';
 import { Card, Form, Table, Alert, InputGroup, Button, Spinner } from 'react-bootstrap';
 import { Search, HouseAdd, HouseCheck, ExclamationCircle, ArrowUp, ArrowDown, PersonDash } from 'react-bootstrap-icons';
 import './ResidentManagement.css';
+import { API_BASE_URL } from '../../config';
 
 const ResidentManagement = () => {
     const [residents, setResidents] = useState([]);
@@ -42,7 +43,7 @@ const ResidentManagement = () => {
         try {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get('http://localhost:5000/api/admin/residents', config);
+            const res = await axios.get(`${API_BASE_URL}/api/admin/residents`, config);
             setResidents(res.data);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to load resident list.');
@@ -82,7 +83,7 @@ const ResidentManagement = () => {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
             
-            await axios.post('http://localhost:5000/api/admin/unassign-room', {
+            await axios.post(`${API_BASE_URL}/api/admin/unassign-room`, {
                 residentId: resident.id
             }, config);
 

@@ -4,6 +4,7 @@ import RoomDetailsModal from '../../components/admin/RoomDetailsModal';
 import './BlockManagement.css'; 
 import { Card, Form, Spinner, Alert, Row, Col, Badge } from 'react-bootstrap';
 import { Building, Layers, HouseDoorFill, PersonCheckFill, LayoutThreeColumns } from 'react-bootstrap-icons'; 
+import { API_BASE_URL } from '../../config';
 
 const BlockManagement = () => {
     const [blocks, setBlocks] = useState([]);
@@ -23,7 +24,7 @@ const BlockManagement = () => {
             try {
                 const token = localStorage.getItem('adminToken');
                 const config = { headers: { Authorization: `Bearer ${token}` } };
-                const res = await axios.get('http://localhost:5000/api/admin/blocks', config);
+                const res = await axios.get(`${API_BASE_URL}/api/admin/blocks`, config);
                 setBlocks(res.data);
             } catch (err) {
                 setError('Failed to load block list.');
@@ -48,7 +49,7 @@ const BlockManagement = () => {
         try {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get(`http://localhost:5000/api/admin/blocks/${blockId}/rooms`, config);
+            const res = await axios.get(`${API_BASE_URL}/api/admin/blocks/${blockId}/rooms`, config);
             setRooms(Array.isArray(res.data) ? res.data : []);
         } catch (err) {
             setError('Failed to load room list.');

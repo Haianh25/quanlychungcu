@@ -6,6 +6,7 @@ import Pagination from '../../components/admin/Pagination';
 import { Card, Form, Table, Alert, InputGroup, Badge } from 'react-bootstrap';
 import { Search, PencilSquare, ShieldLock, ShieldCheck, CheckCircleFill, XCircle, ArrowUp, ArrowDown, HouseExclamation } from 'react-bootstrap-icons';
 import './UserManagement.css';
+import { API_BASE_URL } from '../../config';
 
 const UserManagement = () => {
     const [users, setUsers] = useState([]);
@@ -30,7 +31,7 @@ const UserManagement = () => {
         try {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
-            const res = await axios.get('http://localhost:5000/api/admin/users', config);
+            const res = await axios.get(`${API_BASE_URL}/api/admin/users`, config);
             setUsers(res.data);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to load user list.');
@@ -45,7 +46,7 @@ const UserManagement = () => {
             const token = localStorage.getItem('adminToken');
             const config = { headers: { Authorization: `Bearer ${token}` } };
             
-            await axios.patch(`http://localhost:5000/api/admin/users/${user.id}/status`, { 
+            await axios.patch(`${API_BASE_URL}/api/admin/users/${user.id}/status`, { 
                 isActive: !user.is_active 
             }, config);
 
